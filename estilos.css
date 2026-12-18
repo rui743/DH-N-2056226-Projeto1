@@ -1,0 +1,103 @@
+/* ===== 1. VARIÁVEIS ===== */
+:root {
+  --cor-fundo: #1c1530;
+  --cor-texto: #f4efff;
+  --cor-destaque: #ffb347;
+  --espaco: 1rem;
+}
+
+/* ===== 2. BASE (começa no telemóvel) ===== */
+body {
+  margin: 0;
+  padding: var(--espaco);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: sans-serif;
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* os três títulos com a mesma cor */
+:is(h1, h2, h3) {
+  color: var(--cor-destaque);
+}
+
+/* mostra onde está o teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+}
+
+/* ===== 3. MENU ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco);
+}
+
+/* ===== 4. SECÇÕES (todas seguidas) ===== */
+main > section {
+  container-type: inline-size;
+  margin-bottom: 2rem;
+}
+
+/* ===== 5. MOSAICO ===== */
+.mosaico {
+  display: grid;
+  gap: var(--espaco);
+
+  article {
+    border: 1px solid gray;
+    border-radius: 0.5rem;
+    padding: var(--espaco);
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+}
+
+/* 3 colunas quando a secção é larga */
+@container (min-width: 40rem) {
+  .mosaico {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* ===== 6. ESTRELAS ===== */
+.avaliacao::before {
+  color: var(--cor-destaque);
+}
+
+.nota3::before { content: "★★★☆☆"; }
+.nota4::before { content: "★★★★☆"; }
+.nota5::before { content: "★★★★★"; }
+
+/* ===== 7. CONFIGURAÇÕES ===== */
+input + label::after {
+  content: " (desligado)";
+}
+
+input:checked + label::after {
+  content: " (ligado)";
+}
+
+/* a opção ligada fica a laranja */
+fieldset div:has(input:checked) {
+  color: var(--cor-destaque);
+}
+
+/* ===== 8. ECRÃS MAIORES ===== */
+@media (min-width: 48em) {
+  body {
+    padding: 2rem;
+  }
+}
